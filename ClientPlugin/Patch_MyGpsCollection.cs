@@ -2,7 +2,7 @@
 using Sandbox.Game.Multiplayer;
 using Sandbox.Game.Screens.Helpers;
 using Sandbox.Game.World;
-using VRage.Platform.Windows.Forms;
+using VRage.Utils;
 
 namespace Gps2Clipboard
 {
