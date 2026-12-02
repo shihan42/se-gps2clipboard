@@ -10,10 +10,16 @@ namespace Gps2Clipboard
     // ReSharper disable once UnusedType.Global
     public static class Patch_MyGpsCollection
     {
-        [HarmonyPatch("SendAddGpsRequest")]
+        // The game has two overloads now. The shorter one only forwards to this one,
+        // so patching this one catches every GPS added, whichever overload the caller used.
+        [HarmonyPatch(
+            "SendAddGpsRequest",
+            new[] { typeof(long), typeof(MyGps), typeof(long), typeof(bool), typeof(int) },
+            new[] { ArgumentType.Normal, ArgumentType.Ref, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal }
+        )]
         [HarmonyPostfix]
         // ReSharper disable once UnusedMember.Global
-        public static void Postfix_SendAddGpsRequest(long identityId, ref MyGps gps, long entityId, bool playSoundOnCreation)
+        public static void Postfix_SendAddGpsRequest(long identityId, ref MyGps gps)
         {
             // only copy GPS if the player created it
             if (MySession.Static.LocalPlayerId == identityId)
